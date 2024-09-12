@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-5S0JQTSC5W"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-5S0JQTSC5W");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChessWise</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/styles.css" />
+    <link rel="icon" type="image/x-icon" href="../images/ChessWiseLogo.png" />
+  </head>
+  <body>
+    <button onclick="window.location.href='/index.html'">Sign Out</button>
+    <header>
+      <div class="header-content">
+        <img
+          src="../images/ChessWiseLogo.png"
+          alt="ChessWise Logo"
+          class="logo"
+        />
+        <h1>ChessWise</h1>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="left-column">
+        <iframe src="https://fritz.chessbase.com"></iframe>
+      </div>
+      <div class="right-column">
+        <div id="chatling-inline-bot" style="width: 100%"></div>
+        <script>
+          window.chtlConfig = {
+            chatbotId: "5491492856",
+            display: "page_inline",
+          };
+        </script>
+        <script
+          async
+          data-id="5491492856"
+          data-display="page_inline"
+          id="chatling-embed-script"
+          type="text/javascript"
+          src="https://chatling.ai/js/embed.js"
+        ></script>
+      </div>
+    </div>
+    <script src="../scripts/script.js"></script>
+  </body>
+</html>

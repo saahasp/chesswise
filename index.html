@@ -27,18 +27,17 @@
         <img src="../images/ChessWiseLogo.png" alt="ChessWise Logo" />
       </div>
       <h1>ChessWise</h1>
-      <form>
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" />
-
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" />
-
-        <input type="submit" value="Submit" />
-      </form>
+      <!-- Replaced form with login and signup buttons -->
+      <button id="loginButton">Login</button>
+      <button id="signupButton">Signup</button>
       <button onclick="window.location.href='/pages/home.html'">
         Guest Login
       </button>
     </div>
+
+    <!-- Netlify Identity script -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script src="scripts/scripts.js"></script>
+    <!-- Link to scripts.js -->
   </body>
 </html>

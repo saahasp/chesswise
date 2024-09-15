@@ -34,9 +34,14 @@ header {
   justify-content: center;
 }
 
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .logo {
   max-width: 3%;
-  margin-right: 20px;
 }
 
 h1 {
@@ -48,6 +53,7 @@ h1 {
   margin-bottom: 0;
   letter-spacing: -2px;
   font-stretch: condensed;
+  margin-left: 20px;
 }
 
 button {
@@ -148,27 +154,27 @@ nav {
   right: 0;
   z-index: 1000;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: center; /* Center the logo and title */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .nav-content {
   display: flex;
+  justify-content: center; /* Center logo and title horizontally */
+  align-items: center; /* Center vertically */
+  position: relative;
   width: 100%;
-  justify-content: space-between;
-  align-items: center;
 }
 
 .logo-container {
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .logo {
   max-width: 50px;
   margin-right: 15px;
-  margin-left: 15px;
 }
 
 .nav-title {
@@ -178,7 +184,6 @@ nav {
   color: white;
   letter-spacing: -1px;
   font-stretch: condensed;
-  margin-left: 20px;
 }
 
 .nav-links {
@@ -186,6 +191,10 @@ nav {
   margin: 0;
   padding: 0;
   display: flex;
+  position: absolute; /* Position the nav links absolutely */
+  right: 20px; /* Align nav links to the right */
+  top: 50%; /* Align vertically in the middle */
+  transform: translateY(-50%);
 }
 
 .nav-links li {

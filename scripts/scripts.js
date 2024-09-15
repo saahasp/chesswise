@@ -31,11 +31,10 @@ document.getElementById("signupButton").onclick = function () {
 document
   .getElementById("signout-link")
   .addEventListener("click", function (event) {
-    event.preventDefault(); // Prevent the default link behavior
-    netlifyIdentity.logout();
+    event.preventDefault(); // Prevent default link behavior
+    netlifyIdentity.logout(); // Log the user out
   });
 
-// Optionally handle the logout event to perform additional actions like redirection
 netlifyIdentity.on("logout", function () {
   console.log("User logged out");
   // Redirect to the homepage after logout

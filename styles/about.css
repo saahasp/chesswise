@@ -56,34 +56,6 @@ h1 {
   margin-left: 20px;
 }
 
-button {
-  position: absolute;
-  left: 40px;
-  top: 20px;
-  background-color: #2c3e50;
-  border: none;
-  color: white;
-  font-family: "Roboto", sans-serif;
-  font-size: 1rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-button:hover {
-  background-color: #34495e;
-  transform: translateY(-2px);
-}
-
-button:active {
-  background-color: #2c3e50;
-  transform: translateY(1px);
-}
-
 nav {
   background-color: #2c3e50;
   color: white;
@@ -94,14 +66,14 @@ nav {
   right: 0;
   z-index: 1000;
   display: flex;
-  justify-content: center; /* Center the logo and title */
+  justify-content: center;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .nav-content {
   display: flex;
-  justify-content: center; /* Center logo and title horizontally */
-  align-items: center; /* Center vertically */
+  justify-content: center;
+  align-items: center;
   position: relative;
   width: 100%;
 }
@@ -131,9 +103,9 @@ nav {
   margin: 0;
   padding: 0;
   display: flex;
-  position: absolute; /* Position the nav links absolutely */
-  right: 20px; /* Align nav links to the right */
-  top: 50%; /* Align vertically in the middle */
+  position: absolute;
+  right: 20px;
+  top: 50%;
   transform: translateY(-50%);
 }
 
@@ -236,4 +208,32 @@ body {
 
 .amber-content a:hover {
   text-decoration: underline;
+}
+
+.signout {
+  position: absolute;
+  left: 40px;
+  top: 20px;
+  background-color: #2c3e50;
+  border: none;
+  color: white;
+  font-family: "Roboto", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.signout:hover {
+  background-color: #34495e;
+  transform: translateY(-2px);
+}
+
+.signout:active {
+  background-color: #2c3e50;
+  transform: translateY(1px);
 }

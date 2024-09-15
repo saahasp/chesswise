@@ -15,7 +15,7 @@ if (window.netlifyIdentity) {
 
   window.netlifyIdentity.on("logout", () => {
     console.log("User logged out");
-    window.location.href = "/"; // Redirect to login page after logout
+    window.location.href = "../index.html"; // Redirect to login page after logout
   });
 }
 
@@ -31,8 +31,7 @@ document.getElementById("signupButton").onclick = function () {
 document
   .getElementById("signout-link")
   .addEventListener("click", function (event) {
-    event.preventDefault(); // Prevent default link behavior
-    netlifyIdentity.logout(); // Log the user out
+    window.netlifyIdentity.open("logout");
   });
 
 netlifyIdentity.on("logout", function () {

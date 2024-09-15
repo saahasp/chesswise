@@ -2,7 +2,7 @@
 if (window.netlifyIdentity) {
   window.netlifyIdentity.on("init", (user) => {
     if (!user) {
-      console.log("No user is logged in");
+      console.log("No user is logged in (guest mode)");
     } else {
       console.log("User logged in: ", user);
     }
@@ -28,14 +28,13 @@ document.getElementById("signupButton").onclick = function () {
   window.netlifyIdentity.open("signup");
 };
 
-document
-  .getElementById("signout-link")
-  .addEventListener("click", function (event) {
-    window.netlifyIdentity.open("logout");
-  });
-
-netlifyIdentity.on("logout", function () {
-  console.log("User logged out");
-  // Redirect to the homepage after logout
-  window.location.href = "../index.html";
+// Handle sign-out button for both guests and logged-in users
+document.getElementById("signout-link").addEventListener("click", function () {
+  if (window.netlifyIdentity && window.netlifyIdentity.currentUser()) {
+    // If user is logged in, log them out
+    window.netlifyIdentity.logout();
+  } else {
+    // If no user is logged in (guest mode), simply redirect to index.html
+    window.location.href = "../index.html";
+  }
 });

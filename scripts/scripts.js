@@ -1,21 +1,34 @@
 // Initialize Netlify Identity
 if (window.netlifyIdentity) {
+  // Ensure that we only set up event listeners once
   window.netlifyIdentity.on("init", (user) => {
     if (!user) {
       console.log("No user is logged in (guest mode)");
     } else {
       console.log("User logged in: ", user);
+      // Redirect if already logged in
+      if (window.location.pathname === "/pages/home.html") {
+        // User is already on the home page, no need to redirect
+      } else {
+        window.location.href = "/pages/home.html"; // Redirect to homepage after login
+      }
     }
   });
 
   window.netlifyIdentity.on("login", (user) => {
     console.log("Logged in as: ", user);
-    window.location.href = "/pages/home.html"; // Redirect to homepage after login
+    // Only redirect if not already on the home page
+    if (window.location.pathname !== "/pages/home.html") {
+      window.location.href = "/pages/home.html"; // Redirect to homepage after login
+    }
   });
 
   window.netlifyIdentity.on("logout", () => {
     console.log("User logged out");
-    window.location.href = "../index.html"; // Redirect to login page after logout
+    // Only redirect if not already on the index page
+    if (window.location.pathname !== "/index.html") {
+      window.location.href = "../index.html"; // Redirect to login page after logout
+    }
   });
 }
 

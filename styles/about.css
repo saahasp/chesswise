@@ -188,3 +188,52 @@ body {
 ::-webkit-scrollbar-thumb {
   background-color: transparent;
 }
+
+.about-section,
+.goal-section,
+.amber-section,
+.feedback-content {
+  background: #f4f4f4;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: auto;
+  margin-bottom: 20px;
+}
+
+.about-content,
+.goal-content,
+.amber-content,
+.feedback-content {
+  text-align: center;
+}
+
+.about-content h2,
+.goal-content h2,
+.amber-content h2,
+.feedback-content h2 {
+  font-size: 2.5em;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.about-content p,
+.goal-content p,
+.amber-content p,
+.feedback-content p {
+  font-size: 1.2em;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.amber-content a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.amber-content a:hover {
+  text-decoration: underline;
+}

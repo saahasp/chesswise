@@ -179,3 +179,12 @@ nav {
 body {
   margin-top: 60px;
 }
+
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}

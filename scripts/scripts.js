@@ -6,7 +6,14 @@
     "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6151785310823663";
   adScript.crossOrigin = "anonymous";
   document.head.appendChild(adScript);
+  // Ensure the script is only loaded once
+  window.googleAdsenseLoaded = true;
 })();
+
+// Check if the script has already been loaded
+if (!window.googleAdsenseLoaded) {
+  document.write('<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6151785310823663"><\/script>');
+}
 
 // Netlify Identity
 document.addEventListener("DOMContentLoaded", () => {

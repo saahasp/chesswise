@@ -1,3 +1,14 @@
+//Google Adsense
+(function () {
+  var adScript = document.createElement("script");
+  adScript.async = true;
+  adScript.src =
+    "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6151785310823663";
+  adScript.crossOrigin = "anonymous";
+  document.head.appendChild(adScript);
+})();
+
+// Netlify Identity
 document.addEventListener("DOMContentLoaded", () => {
   if (window.netlifyIdentity) {
     netlifyIdentity.on("init", (user) => {

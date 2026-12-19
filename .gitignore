@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+public/engine/
+*.local
+.env
+.env.*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.VSCodeCounter
+*.tsbuildinfo

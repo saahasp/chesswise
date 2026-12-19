@@ -1,76 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Adsense -->
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2661229236284475"
-      crossorigin="anonymous"
-    ></script>
-
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-5S0JQTSC5W"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-5S0JQTSC5W");
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- SEO meta tags -->
+    <title>ChessWise — your free chess coach</title>
     <meta
       name="description"
-      content="Chess • Artificial Intelligence • Chess education • Chess training • Improve ELO • Chess tools • ChessWise • AI chess • Chess coaching • Learn chess • Strategic thinking in chess • AI-driven chess platform • Chess mentor • Chess for beginners • Advanced chess strategies • Chess improvement tools • Chess engine analysis • Becoming a better chess player • Personalized chess coaching • Chesswise AI • Chess tutorials • Chess lessons • Chess tactics • Chess puzzles • online chess learning • interactive chess training • chess game analysis • chess openings • chess endgames • tournament preparation • competitive chess • cognitive skills development • chess community • mentorship in chess • AI-assisted chess learning • skill progression in chess • chess strategy development • chess practice sessions • chess drills • game reviews • strategic gameplay • chess visualization techniques • tactical awareness in chess • chess workshops • virtual chess coaching • chess ratings • online chess matches • chess analytics • chess improvement app • chess skill assessment • interactive chess exercises • real-time chess coaching • chess games for education • learning chess through AI • chess learning pathways • chess competition strategies • chess knowledge expansion • chess for all ages • AI tutoring for chess • chess performance analysis • personalized learning in chess • chess engagement • cognitive enhancement through chess • chess history • famous chess players • chess software tools • chess practice online • developing chess intuition • HRCA • Hampton Roads Chess Association •"
+      content="ChessWise is a free, open-source chess coach that runs entirely in your browser. Play Stockfish-powered bots, solve puzzles, drill openings, and review your games with hints that teach instead of just telling."
     />
-    <meta
-      name="keywords"
-      content="Chess education, AI chess, Chess training, Improve ELO, Chess tools, ChessWise, Artificial intelligence chess, Chess coaching, Learn chess, Strategic thinking in chess, HRCA, Hampton Roads Chess Association, AI-driven chess platform, Chess mentor, Chess for beginners, Advanced chess strategies, Chess improvement tools, Chess engine analysis, Becoming a better chess player, Personalized chess coaching, Chesswise AI, Chess tutorials, Chess lessons, Chess tactics, Chess puzzles, online chess learning, interactive chess training, chess game analysis, chess openings, chess endgames, tournament preparation, competitive chess, cognitive skills development, chess community, mentorship in chess, AI-assisted chess learning, skill progression in chess, chess strategy development, chess practice sessions, chess drills, game reviews, strategic gameplay, chess visualization techniques, tactical awareness in chess, chess workshops, virtual chess coaching, chess ratings, online chess matches, chess analytics, chess improvement app, chess skill assessment, interactive chess exercises, real-time chess coaching, chess games for education, learning chess through AI, chess learning pathways, chess competition strategies, chess knowledge expansion, chess for all ages, AI tutoring for chess, chess performance analysis, personalized learning in chess, chess engagement, cognitive enhancement through chess, chess history, famous chess players, chess software tools, chess practice online, developing chess intuition, advanced chess tactics, online chess community, chess strategy workshops, engaging chess content, visual learning in chess, chess simulations, chess analysis tools, learning through gameplay, online chess classes, chess for schools, youth chess programs, chess camps, chess improvement resources, HRCA chess events, Hampton Roads chess tournaments, HRCA coaching programs, chess mentoring with HRCA, community chess initiatives, chess clubs in Hampton Roads, online chess resources, chess networking, chess forums, competitive play, chess game simulations, chess strategy analysis, building chess skills, chess educational resources, chess player development, chess mastery, interactive chess coaching, chess-based learning, AI in chess training, collaborative chess learning, chess research, chess statistics, HRCA player development, online chess platforms, chess workshops in Virginia, chess education programs, chess enthusiasts, learning chess strategies, chess drills for improvement, chess game reviews, comprehensive chess education, youth chess training, HRCA chess mentorship, engaging chess workshops, chess analysis for improvement, chess learning techniques, advanced chess courses, chess problem-solving skills, chess development resources"
-    />
-
-    <title>
-      ChessWise | AI Chess Coaching, Mentorship, Strategy - Login, Signup, Guest
-      Access for All Skill Levels
-    </title>
-
-    <link rel="stylesheet" href="styles/index.css" />
-    <link rel="icon" type="image/x-icon" href="../images/ChessWiseLogo.png" />
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "url": "https://chesswise.netlify.app",
-        "logo": "https://chesswise.netlify.app/images/ChessWiseLogo.png"
-      }
+    <meta name="theme-color" content="#2c3e50" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta property="og:title" content="ChessWise — your free chess coach" />
+    <meta property="og:description" content="Play, train, and review with a hint-based coach. By students. For students." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <script>
+      // apply saved theme before paint to avoid a flash
+      try {
+        var t = JSON.parse(localStorage.getItem("chesswise:theme") || "null");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
     </script>
   </head>
   <body>
-    <div class="container">
-      <div class="logo">
-        <img
-          src="../images/ChessWiseLogo.png"
-          alt="ChessWise AI Chess Coaching Logo"
-        />
-      </div>
-      <h1>ChessWise</h1>
-      <h2 style="font-size: 1.5rem; font-weight: normal; padding-bottom: 10px">
-        By students. For students
-      </h2>
-      <button id="loginButton">Login</button>
-      <button id="signupButton">Signup</button>
-      <button onclick="window.location.href='/pages/home.html'">
-        Guest Login
-      </button>
-    </div>
-    <script src="scripts/scripts.js"></script>
+    <div id="root"></div>
+    <noscript>ChessWise needs JavaScript to run the chess engine.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

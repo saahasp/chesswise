@@ -1,0 +1,154 @@
+/*
+ * ChessWise design tokens. Theme: "study hall" — ivory paper, navy ink, knight-blue accent,
+ * a quiet checkered motif carried over from v1. Every component uses these variables;
+ * do not hard-code colors elsewhere.
+ */
+:root {
+  color-scheme: light;
+
+  /* ink + paper */
+  --ink-900: #14202d;
+  --ink-800: #1f2d3d;
+  --ink-700: #2c3e50; /* v1 brand navy */
+  --ink-500: #52657a;
+  --ink-400: #7b8b9c;
+  --ink-300: #a9b5c1;
+
+  --paper-0: #fffdf8;
+  --paper-50: #faf7f0;
+  --paper-100: #f3efe5;
+  --paper-200: #e8e2d3;
+  --paper-300: #d9d1be;
+
+  /* knight blue (from the logo) */
+  --blue-700: #1c5f9e;
+  --blue-600: #2474bd;
+  --blue-500: #2f8fdd;
+  --blue-300: #8cc2ee;
+  --blue-100: #e3f0fb;
+
+  /* semantic */
+  --bg: var(--paper-50);
+  --bg-raised: var(--paper-0);
+  --bg-sunken: var(--paper-100);
+  --border: var(--paper-200);
+  --border-strong: var(--paper-300);
+  --text: var(--ink-800);
+  --text-muted: var(--ink-500);
+  --text-faint: var(--ink-400);
+  --accent: var(--blue-600);
+  --accent-hover: var(--blue-700);
+  --accent-soft: var(--blue-100);
+  --on-accent: #ffffff;
+
+  --success: #2f8a57;
+  --success-soft: #e2f3e9;
+  --warning: #b7791f;
+  --warning-soft: #fbf0dc;
+  --danger: #c0392b;
+  --danger-soft: #fae3e0;
+
+  /* move-quality palette (review + coach) */
+  --q-brilliant: #1aa3a3;
+  --q-best: #2f8a57;
+  --q-excellent: #4f9d69;
+  --q-good: #7a9a6a;
+  --q-book: #8c6d4f;
+  --q-inaccuracy: #d4a017;
+  --q-mistake: #e07b24;
+  --q-blunder: #c0392b;
+
+  /* board */
+  --board-light: #eef1f4;
+  --board-dark: #7d9cbc;
+  --board-coord-light: #7d9cbc;
+  --board-coord-dark: #eef1f4;
+  --board-last-move: rgba(255, 213, 79, 0.45);
+  --board-select: rgba(47, 143, 221, 0.45);
+  --board-hint: rgba(26, 163, 163, 0.45);
+  --board-good: rgba(47, 138, 87, 0.45);
+  --board-bad: rgba(192, 57, 43, 0.45);
+  --board-check: radial-gradient(circle, rgba(220, 40, 40, 0.9) 0%, rgba(220, 40, 40, 0.35) 45%, transparent 75%);
+  --board-dot: rgba(20, 32, 45, 0.22);
+  --arrow-green: rgba(47, 138, 87, 0.85);
+  --arrow-blue: rgba(36, 116, 189, 0.85);
+  --arrow-red: rgba(192, 57, 43, 0.85);
+  --arrow-yellow: rgba(212, 160, 23, 0.9);
+
+  /* type */
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: clamp(2.5rem, 5vw + 1rem, 4.25rem);
+
+  /* space + shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 32, 45, 0.06), 0 1px 1px rgba(20, 32, 45, 0.04);
+  --shadow-md: 0 4px 14px rgba(20, 32, 45, 0.08), 0 1px 3px rgba(20, 32, 45, 0.06);
+  --shadow-lg: 0 18px 48px rgba(20, 32, 45, 0.14);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+
+  --content-max: 1200px;
+  --nav-height: 64px;
+
+  /* the v1 checkered motif, toned down */
+  --checker: repeating-conic-gradient(var(--paper-100) 0 25%, transparent 0 50%) 0 0 / 48px 48px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1823;
+  --bg-raised: #16212e;
+  --bg-sunken: #0b131c;
+  --border: #233243;
+  --border-strong: #31455b;
+  --text: #e6ecf2;
+  --text-muted: #9fb0c2;
+  --text-faint: #6f8399;
+  --accent: #4aa3ea;
+  --accent-hover: #6cb6ef;
+  --accent-soft: #15314b;
+  --on-accent: #08121c;
+  --success-soft: #143323;
+  --warning-soft: #3a2c12;
+  --danger-soft: #3a1714;
+  --board-light: #c9d4df;
+  --board-dark: #5a7896;
+  --board-coord-light: #5a7896;
+  --board-coord-dark: #c9d4df;
+  --board-dot: rgba(8, 18, 28, 0.35);
+  --checker: repeating-conic-gradient(rgba(255, 255, 255, 0.025) 0 25%, transparent 0 50%) 0 0 / 48px 48px;
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+  }
+}

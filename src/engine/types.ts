@@ -41,6 +41,16 @@ export interface BotLevel {
   depth: number;
   movetimeMs: number;
   blurb: string;
+  /**
+   * Humanlike-weakness knobs (optional; used by the weakest levels).
+   * When `candidates > 1` the bot searches that many lines (MultiPV) and samples
+   * among them with a softmax over centipawns, so it plays plausible-but-imperfect moves.
+   */
+  candidates?: number;
+  /** Softmax temperature in centipawns for candidate sampling (higher = sloppier). */
+  temperatureCp?: number;
+  /** Probability (0..1) of ignoring the engine and playing a uniformly random legal move. */
+  randomMoveChance?: number;
 }
 
 export type MoveQuality =
@@ -64,12 +74,20 @@ export interface MoveClassification {
   bestMoveSan: string | null;
 }
 
+/** Options for `createEngine()`; mostly useful for tests. */
+export interface CreateEngineOptions {
+  /** Custom worker factory (defaults to the bundled Stockfish lite single-threaded build). */
+  createWorker?: () => Worker;
+  /** Max time to wait for the UCI handshake before `ready()` rejects. Default 30s. */
+  handshakeTimeoutMs?: number;
+}
+
 export interface EngineApi {
   /** Resolves when the worker is loaded and `uciok`/`readyok` received. */
   ready(): Promise<void>;
   analyze(fen: string, opts?: AnalyzeOptions): Promise<AnalysisResult>;
   /** Pick a move for a bot at the given level. Returns UCI. */
-  botMove(fen: string, level: BotLevel): Promise<string>;
+  botMove(fen: string, level: BotLevel, signal?: AbortSignal): Promise<string>;
   /** Stop any running search. */
   stop(): void;
   terminate(): void;

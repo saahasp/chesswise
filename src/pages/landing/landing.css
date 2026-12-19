@@ -1,0 +1,551 @@
+/* Landing page. Tokens only. */
+.lp-wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+.lp-h2 {
+  font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  font-variation-settings: "opsz" 96, "SOFT" 40;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: var(--space-4);
+}
+.lp-muted {
+  color: var(--text-muted);
+}
+.lp p {
+  max-width: 62ch;
+}
+
+/* ---------- hero ---------- */
+.lp-hero {
+  padding: var(--space-8) 0 var(--space-7);
+}
+.lp-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: center;
+}
+.lp-hero__title {
+  font-size: clamp(2.6rem, 3.6vw + 1.2rem, 4.6rem);
+  font-weight: 620;
+  font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  margin-bottom: var(--space-5);
+  color: var(--ink-700);
+}
+:root[data-theme="dark"] .lp-hero__title {
+  color: var(--text);
+}
+.lp-hero__lede {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 34rem;
+  margin-bottom: var(--space-6);
+}
+.lp-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.lp-hero__ctas .cw-btn {
+  text-decoration: none;
+}
+.lp-hero__ctas .cw-btn--primary:hover {
+  color: var(--on-accent);
+}
+.lp-hero__ctas .cw-btn--secondary:hover {
+  color: var(--text);
+}
+.lp-hero__note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ---------- hint demo board ---------- */
+.hb {
+  margin: 0;
+  justify-self: end;
+  width: 100%;
+  max-width: 500px;
+}
+.hb-frame {
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.hb-board {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hb-sq--light {
+  fill: var(--board-light);
+}
+.hb-sq--dark {
+  fill: var(--board-dark);
+}
+.hb-coord {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--text-faint);
+  text-anchor: middle;
+}
+.hb-glyph {
+  font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "Arial Unicode MS", serif;
+  font-size: 46px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+}
+.hb-glyph--b {
+  fill: var(--ink-900);
+}
+.hb-glyph--wfill {
+  fill: var(--paper-0);
+}
+.hb-glyph--wline {
+  fill: var(--ink-900);
+}
+.hb-knight {
+  transition: transform calc(var(--dur) * 3) var(--ease);
+}
+.hb-layer {
+  opacity: 0;
+  transition: opacity calc(var(--dur) * 2) var(--ease);
+}
+.hb-layer[data-on] {
+  opacity: 1;
+}
+.hb-target {
+  fill: none;
+  stroke: var(--arrow-yellow);
+  stroke-width: 3.5;
+  stroke-dasharray: 6 5;
+}
+.hb-hl {
+  fill: var(--board-hint);
+}
+.hb-square {
+  fill: var(--board-select);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.hb-arrow line {
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.hb-arrow--move line {
+  stroke: var(--arrow-green);
+}
+.hb-arrow--move polygon {
+  fill: var(--arrow-green);
+}
+.hb-arrow--attack line {
+  stroke: var(--arrow-red);
+  stroke-width: 5;
+  stroke-dasharray: 2 9;
+}
+.hb-arrow--attack polygon {
+  fill: var(--arrow-red);
+}
+
+.hb-caption {
+  margin-top: var(--space-4);
+}
+.hb-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+.hb-rung {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.hb-rung:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.hb-rung__n {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--bg-sunken);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hb-rung[data-reached] {
+  color: var(--text);
+}
+.hb-rung[data-reached] .hb-rung__n {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.hb-rung[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.hb-rung[aria-pressed="true"] .hb-rung__n {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.hb-text {
+  min-height: 3.2em;
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variation-settings: "opsz" 24;
+  line-height: 1.45;
+  color: var(--text);
+}
+.hb-reset {
+  margin-top: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- progress strip ---------- */
+.lp-progress {
+  background: var(--bg-raised);
+  border-block: 1px solid var(--border);
+}
+.lp-progress__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-7);
+  padding-block: var(--space-5);
+}
+.lp-progress__title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+.lp-progress__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: 0;
+}
+.lp-progress__stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.lp-progress__stats dt {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.lp-progress__stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.1;
+}
+.lp-progress__link {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* ---------- hint ladder ---------- */
+.lp-ladder,
+.lp-features,
+.lp-private {
+  padding: var(--space-8) 0;
+}
+.lp-ladder__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+.lp-ladder__intro {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-5));
+}
+.lp-ladder__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+/* a staircase: each rung steps further in */
+.lp-step {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  margin-left: calc(var(--i) * 2.25rem);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-left: 4px solid color-mix(in srgb, var(--accent) calc(40% + var(--i) * 20%), var(--border));
+  border-radius: var(--radius-sm);
+}
+.lp-step__n {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  line-height: 1;
+  color: var(--accent);
+}
+.lp-step__title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-1);
+}
+.lp-step__body {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ---------- features: a 2x2 patch of board ---------- */
+.lp-checker {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.lp-checker {
+  --l-bg: var(--bg-raised);
+  --l-text: var(--text);
+  --l-muted: var(--text-muted);
+  --l-link: var(--accent);
+  --l-glyph: var(--paper-200);
+  --d-bg: var(--ink-700);
+  --d-text: var(--paper-0);
+  --d-muted: var(--paper-200);
+  --d-link: var(--blue-300);
+  --d-glyph: var(--ink-500);
+}
+:root[data-theme="dark"] .lp-checker {
+  --l-glyph: var(--border-strong);
+  --d-bg: var(--bg-sunken);
+  --d-text: var(--text);
+  --d-muted: var(--text-muted);
+  --d-link: var(--accent);
+  --d-glyph: var(--border);
+}
+.lp-tile {
+  --tile-bg: var(--l-bg);
+  --tile-text: var(--l-text);
+  --tile-muted: var(--l-muted);
+  --tile-link: var(--l-link);
+  --tile-glyph: var(--l-glyph);
+  position: relative;
+  padding: var(--space-7) var(--space-6);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  background: var(--tile-bg);
+  color: var(--tile-text);
+  isolation: isolate;
+  overflow: hidden;
+}
+.lp-tile--dark {
+  --tile-bg: var(--d-bg);
+  --tile-text: var(--d-text);
+  --tile-muted: var(--d-muted);
+  --tile-link: var(--d-link);
+  --tile-glyph: var(--d-glyph);
+}
+.lp-tile__glyph {
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.22em;
+  z-index: -1;
+  font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", serif;
+  font-size: 11rem;
+  line-height: 1;
+  color: var(--tile-glyph);
+  opacity: 0.55;
+}
+.lp-tile__title {
+  font-size: var(--text-3xl);
+  font-variation-settings: "opsz" 96, "SOFT" 40;
+  color: var(--tile-text);
+  margin-bottom: var(--space-3);
+}
+.lp-tile__body {
+  color: var(--tile-muted);
+  max-width: 40ch;
+}
+.lp-tile__link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-weight: 600;
+  color: var(--tile-link);
+}
+.lp-tile__link:hover {
+  color: var(--tile-text);
+}
+.lp-tile :focus-visible {
+  outline-color: var(--tile-link);
+}
+
+/* ---------- privacy ---------- */
+.lp-private {
+  background: var(--bg-sunken);
+  border-block: 1px solid var(--border);
+}
+.lp-private__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+.lp-private__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.lp-private__list li {
+  position: relative;
+  padding-left: var(--space-6);
+  color: var(--text-muted);
+}
+.lp-private__list strong {
+  color: var(--text);
+  font-weight: 600;
+}
+/* bullet: a tiny 2x2 board fragment */
+.lp-private__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: conic-gradient(var(--accent) 0 25%, var(--accent-soft) 0 50%, var(--accent) 0 75%, var(--accent-soft) 0);
+}
+
+/* ---------- closing ---------- */
+.lp-closing {
+  padding: var(--space-8) 0 0;
+}
+.lp-closing__line {
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-xl);
+  font-variation-settings: "opsz" 48;
+  line-height: 1.5;
+  max-width: 40ch;
+  text-wrap: balance;
+}
+.lp .lp-closing__line {
+  max-width: 40ch;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .lp-hero__grid,
+  .lp-ladder__grid,
+  .lp-private__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .lp-hero {
+    padding-top: var(--space-7);
+  }
+  .hb {
+    justify-self: center;
+  }
+  .lp-ladder__intro {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .lp-wrap {
+    padding: 0 var(--space-4);
+  }
+  .lp-ladder,
+  .lp-features,
+  .lp-private {
+    padding: var(--space-7) 0;
+  }
+  .lp-checker {
+    grid-template-columns: 1fr;
+  }
+  /* keep the squares alternating once stacked */
+  .lp-checker > .lp-tile:nth-child(3) {
+    --tile-bg: var(--l-bg);
+    --tile-text: var(--l-text);
+    --tile-muted: var(--l-muted);
+    --tile-link: var(--l-link);
+    --tile-glyph: var(--l-glyph);
+  }
+  .lp-checker > .lp-tile:nth-child(4) {
+    --tile-bg: var(--d-bg);
+    --tile-text: var(--d-text);
+    --tile-muted: var(--d-muted);
+    --tile-link: var(--d-link);
+    --tile-glyph: var(--d-glyph);
+  }
+  .lp-tile {
+    min-height: 0;
+    padding: var(--space-6) var(--space-5);
+  }
+  .lp-step {
+    margin-left: calc(var(--i) * 0.75rem);
+    padding: var(--space-4);
+  }
+  .hb-ladder {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hb-frame {
+    padding: var(--space-3) var(--space-3) var(--space-2);
+  }
+}
+.lp-ladder + .lp-features {
+  padding-top: var(--space-5);
+}

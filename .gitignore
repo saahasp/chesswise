@@ -10,3 +10,4 @@ public/engine/
 !.vscode/extensions.json
 .VSCodeCounter
 *.tsbuildinfo
+.claude/

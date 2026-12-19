@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- route table, not a component module */
 import { lazy, Suspense, type ReactNode } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import { AppLayout } from "./AppLayout";
@@ -11,15 +12,10 @@ const Review = lazy(() => import("@/features/review/ReviewPage"));
 const About = lazy(() => import("@/pages/AboutPage"));
 const NotFound = lazy(() => import("@/pages/NotFoundPage"));
 
+export { ROUTES } from "./routes";
+
 const wrap = (node: ReactNode) => <Suspense fallback={<PageLoader />}>{node}</Suspense>;
 
-export const ROUTES = [
-  { path: "/play", label: "Play" },
-  { path: "/puzzles", label: "Puzzles" },
-  { path: "/openings", label: "Openings" },
-  { path: "/review", label: "Review" },
-  { path: "/about", label: "About" },
-] as const;
 
 export const router = createBrowserRouter([
   {

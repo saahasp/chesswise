@@ -3,30 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChessWise — your free chess coach</title>
+    <title>ChessWise · a free chess coach that runs in your browser</title>
     <meta
       name="description"
-      content="ChessWise is a free, open-source chess coach that runs entirely in your browser. Play Stockfish-powered bots, solve puzzles, drill openings, and review your games with hints that teach instead of just telling."
+      content="ChessWise is a free, open-source chess coach that runs entirely in your browser. Play Stockfish at your level, solve puzzles, drill openings and review your games, with hints that teach instead of just telling."
     />
     <meta name="theme-color" content="#2c3e50" />
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
-    <meta property="og:title" content="ChessWise — your free chess coach" />
-    <meta property="og:description" content="Play, train, and review with a hint-based coach. By students. For students." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ChessWise" />
+    <meta property="og:title" content="ChessWise · a free chess coach that gives hints, not answers" />
+    <meta
+      property="og:description"
+      content="Play, train and review with a hint-based coach. Free, open source, and it runs entirely in your browser. By students. For students."
+    />
     <meta property="og:image" content="/og-image.png" />
-    <script>
-      // apply saved theme before paint to avoid a flash
-      try {
-        var t = JSON.parse(localStorage.getItem("chesswise:theme") || "null");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    </script>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The ChessWise knight beside a chessboard, with the tagline: hints, not answers." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ChessWise · a free chess coach that gives hints, not answers" />
+    <meta name="twitter:description" content="Play, train and review with a hint-based coach that runs entirely in your browser." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>ChessWise needs JavaScript to run the chess engine.</noscript>
+    <noscript>ChessWise needs JavaScript to run the chess engine in your browser.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

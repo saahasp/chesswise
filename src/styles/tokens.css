@@ -152,3 +152,11 @@
     --dur: 0ms;
   }
 }
+
+/* added by the shell: readable danger text on --danger-soft in both themes */
+:root {
+  --danger-on-soft: var(--danger);
+}
+:root[data-theme="dark"] {
+  --danger-on-soft: #f29a8f;
+}

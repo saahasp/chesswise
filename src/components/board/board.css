@@ -1,0 +1,261 @@
+/*
+ * <Board /> styles. All colors come from design tokens (tokens.css); the few board-local
+ * custom properties below only alias tokens so themes can override them in one place.
+ */
+.cw-board {
+  --piece-light: var(--paper-0);
+  --piece-dark: var(--ink-900);
+  --piece-move-ms: 180ms;
+  --board-focus: var(--accent);
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--board-dark);
+}
+
+/* Only claim touch gestures when the board is playable, so view-only boards still scroll. */
+.cw-board.is-interactive {
+  touch-action: none;
+}
+.cw-sq[data-movable] {
+  cursor: grab;
+}
+
+.cw-board.is-dragging,
+.cw-board.is-dragging * {
+  cursor: grabbing;
+}
+
+/* ---------- squares ---------- */
+.cw-board__squares {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+}
+.cw-board__row {
+  display: contents;
+}
+
+.cw-sq {
+  position: relative;
+  outline: none;
+}
+.cw-sq--light {
+  background: var(--board-light);
+}
+.cw-sq--dark {
+  background: var(--board-dark);
+}
+.cw-sq:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--board-focus);
+  z-index: 1;
+}
+.cw-sq[data-drag-over] {
+  box-shadow: inset 0 0 0 max(2px, 0.5cqi) var(--paper-0);
+}
+
+.cw-sq__hl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cw-sq__hl--lastMove {
+  background: var(--board-last-move);
+}
+.cw-sq__hl--select {
+  background: var(--board-select);
+}
+.cw-sq__hl--hint {
+  background: var(--board-hint);
+}
+.cw-sq__hl--good {
+  background: var(--board-good);
+}
+.cw-sq__hl--bad {
+  background: var(--board-bad);
+}
+.cw-sq__hl--check {
+  background: var(--board-check);
+}
+
+/* legal-move hints */
+.cw-sq__target {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side, var(--board-dot) 0 30%, transparent 31%);
+}
+.cw-sq__target--capture {
+  background: radial-gradient(
+    circle closest-side,
+    transparent 0 79%,
+    var(--board-dot) 80% 98%,
+    transparent 99%
+  );
+}
+
+/* coordinates, tucked into the edge squares */
+.cw-sq__coord {
+  position: absolute;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(8px, 2.3cqi, 15px);
+  line-height: 1;
+  pointer-events: none;
+}
+.cw-sq--light .cw-sq__coord {
+  color: var(--board-coord-light);
+}
+.cw-sq--dark .cw-sq__coord {
+  color: var(--board-coord-dark);
+}
+.cw-sq__coord--rank {
+  top: 6%;
+  left: 6%;
+}
+.cw-sq__coord--file {
+  bottom: 6%;
+  right: 7%;
+}
+
+/* ---------- pieces ---------- */
+.cw-board__pieces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cw-board__piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  will-change: transform;
+}
+.cw-board__piece.is-animated {
+  transition: transform var(--piece-move-ms) var(--ease);
+}
+.cw-board__piece.is-ghost {
+  opacity: 0.3;
+}
+
+.cw-piece {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cw-piece .pf-l {
+  fill: var(--piece-light);
+}
+.cw-piece .pf-d {
+  fill: var(--piece-dark);
+}
+.cw-piece .ps-l {
+  stroke: var(--piece-light);
+}
+.cw-piece .ps-d {
+  stroke: var(--piece-dark);
+}
+
+/* ---------- arrows ---------- */
+.cw-board__arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cw-arrow--green {
+  fill: var(--arrow-green);
+  stroke: var(--arrow-green);
+}
+.cw-arrow--blue {
+  fill: var(--arrow-blue);
+  stroke: var(--arrow-blue);
+}
+.cw-arrow--red {
+  fill: var(--arrow-red);
+  stroke: var(--arrow-red);
+}
+.cw-arrow--yellow {
+  fill: var(--arrow-yellow);
+  stroke: var(--arrow-yellow);
+}
+circle.cw-arrow {
+  fill: none;
+}
+
+/* ---------- dragged piece ---------- */
+.cw-board__drag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+.cw-board__drag > .cw-piece {
+  transform: scale(1.12);
+  filter: drop-shadow(0 4px 6px color-mix(in srgb, var(--ink-900) 30%, transparent));
+}
+
+/* ---------- promotion picker ---------- */
+.cw-board__promo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: color-mix(in srgb, var(--ink-900) 45%, transparent);
+  animation: cw-promo-in var(--dur-fast) var(--ease);
+}
+.cw-board__promo-choice {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  padding: 0.6cqi;
+  border: none;
+  border-radius: 50%;
+  background: var(--paper-0);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition:
+    border-radius var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+.cw-board__promo-choice:hover,
+.cw-board__promo-choice:focus-visible {
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  outline: none;
+}
+.cw-board__promo-choice:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+
+@keyframes cw-promo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-board__piece.is-animated {
+    transition: none;
+  }
+  .cw-board__promo {
+    animation: none;
+  }
+}

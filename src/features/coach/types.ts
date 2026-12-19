@@ -18,7 +18,10 @@ export interface Hint {
 export interface MoveExplanation {
   san: string;
   classification: MoveClassification;
-  /** 1–3 short sentences, e.g. "Blunder. This hangs your knight on f6 — Bxf6 wins a piece." */
+  /**
+   * 1–3 short sentences, e.g. "Blunder. This hangs your knight on f6 — Bxf6 wins a piece."
+   * Does NOT repeat `better`; render both.
+   */
   summary: string;
   /** Themes detected, e.g. ["fork", "hanging piece", "development"] */
   themes: string[];
@@ -36,6 +39,8 @@ export interface CoachApi {
     moveUci: string;
     before: AnalysisResult;
     after: AnalysisResult;
+    /** The move is known opening theory (classified as "book"). */
+    isBook?: boolean;
   }): MoveExplanation;
   /** One-sentence description of the position for the coach panel (material, threats, phase). */
   describePosition(fen: string, analysis?: AnalysisResult): string;

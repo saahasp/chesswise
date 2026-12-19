@@ -1,0 +1,57 @@
+name: Bug report
+description: Something on ChessWise is broken or behaving unexpectedly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please search existing issues first.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Play / bots
+        - Coach (hints and explanations)
+        - Puzzles
+        - Openings
+        - Game review
+        - Board / UI
+        - Engine (Stockfish)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to /play
+        2. Pick the "..." bot
+        3. Play 1. e4 ...
+    validations:
+      required: true
+  - type: input
+    id: position
+    attributes:
+      label: FEN or PGN (if relevant)
+      description: Paste the position or game so we can reproduce it exactly.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: e.g. Chrome 131 on Windows 11, Safari on iOS 18
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output or screenshots
+      description: Anything from the browser devtools console helps a lot.

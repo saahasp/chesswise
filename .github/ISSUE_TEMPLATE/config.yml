@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Try ChessWise
+    url: https://chesswise.netlify.app
+    about: Use the live app to check whether an issue still happens on the latest version.
